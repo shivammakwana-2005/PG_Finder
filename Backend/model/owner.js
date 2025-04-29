@@ -18,14 +18,16 @@ const ownerSchema = new Schema({
   phone: {
     type: String,
     required: true,
-    unique: true,
   },
-  listings: [
-    {
-      type: Schema.Types.ObjectId,
-      ref: "Listing",
-    },
-  ],
+  listings:{
+    type:[
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Listing",
+      },
+    ],
+    default:[]
+  }
 });
 
 const Owner = mongoose.model("Owner", ownerSchema);

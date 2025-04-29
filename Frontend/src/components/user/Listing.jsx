@@ -1,0 +1,119 @@
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import axios from "axios";
+
+function Listing() {
+  const [data, setData] = useState(null);
+  const { listingId } = useParams();
+
+  useEffect(() => {
+    async function getData() {
+      try {
+        const result = await axios.get(
+          `http://localhost:3000/listing/${listingId}`,
+          {
+            withCredentials: true,
+          }
+        );
+        console.log("data comes", result);
+        if (result.status === 200) setData(result.data.data);
+      } catch (error) {
+        console.error(error.response?.data?.message || error.message);
+      }
+    }
+    getData();
+  }, [listingId]);
+
+  // Loading Skeleton
+  if (!data)
+    return (
+      <div className="max-w-3xl mx-auto bg-white shadow-2xl rounded-2xl p-8 mt-10 space-y-6 border border-gray-200 min-h-[500px] animate-pulse">
+        <div className="space-y-4">
+          <div className="h-8 bg-gray-200 rounded w-1/2"></div>
+          <div className="h-4 bg-gray-200 rounded w-1/3"></div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-4">
+            {[...Array(3)].map((_, i) => (
+              <div key={i} className="h-20 bg-gray-200 rounded"></div>
+            ))}
+          </div>
+          <div className="h-6 bg-gray-200 rounded w-1/4 mt-6"></div>
+          <div className="flex flex-wrap gap-2 mt-2">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="h-6 w-20 bg-gray-200 rounded-full"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+
+  return (
+    <div className="max-w-3xl mx-auto bg-white shadow-2xl rounded-2xl p-8 mt-10 space-y-6 border border-gray-200 min-h-[500px]">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+        <h2 className="text-3xl font-bold text-gray-800">{data?.name}</h2>
+        <span className="text-sm bg-gradient-to-r from-pink-400 to-purple-500 text-white px-4 py-1 rounded-full mt-2 sm:mt-0">
+          {data?.pgType} - {data?.genderType}
+        </span>
+      </div>
+      <p className="text-gray-600 text-sm">
+        <strong>📍 Address:</strong> {data?.address}
+      </p>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="text-sm text-gray-700">
+          <div>
+            <strong>
+              💸 Rent:{" "}
+              {new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+              }).format(data?.minRent)}{" "}
+              -{" "}
+              {new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+              }).format(data?.maxRent)}
+            </strong>
+            <br />
+            <strong>👥 Capacity:</strong> {data?.capacity}
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">
+          🏷 Rent Categories
+        </h3>
+        <ul className="space-y-1 text-sm text-gray-700 list-disc list-inside">
+          {data?.rentCategories.map((item, index) => (
+            <li key={index}>
+              ₹{item.rent} - {item.description}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">
+          ✨ Facilities
+        </h3>
+        <div className="flex flex-wrap gap-2">
+          {data?.facility.facilities.map((f, index) => (
+            <span
+              key={index}
+              className="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full"
+            >
+              {f}
+            </span>
+          ))}
+          {data?.facility?.customFacilities.map((cf, index) => (
+            <span
+              key={index}
+              className="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full"
+            >
+              {cf}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Listing;

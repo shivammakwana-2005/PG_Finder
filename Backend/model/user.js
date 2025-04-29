@@ -9,7 +9,7 @@ const userSchema = new Schema({
   email: {
     type: String,
     required: true,
-    unique: true,
+    unique: true, // ✅ Only email is unique
   },
   password: {
     type: String,
@@ -18,7 +18,7 @@ const userSchema = new Schema({
   phone: {
     type: String,
     required: true,
-    unique: true,
+    unique:false
   },
   gender: {
     type: String,
