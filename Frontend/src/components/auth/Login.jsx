@@ -3,17 +3,19 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { login } from "../../../store/authSlice.js";
+import { useDispatch } from "react-redux";
 
 function Login() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const {
     register,
     handleSubmit,
     setError,
     formState: { isSubmitting, errors },
   } = useForm();
-
-  async function login(data) {
+  async function loginUser(data) {
     const type = data.type;
     try {
       let result;
@@ -26,25 +28,27 @@ function Login() {
           withCredentials: true,
         });
       }
-  
+
       console.log(result);
-  
+
       // ✅ Only if result is successful
+      // const { type, id, email } = result.data.data;
       if (result.status === 200) {
+        const { id, email, type } = result.data.data;
+        dispatch(login({ id, email, type }));
         Swal.fire({
-          icon: 'success',
-          title: 'Login Successful',
-          text: 'Redirecting...',
+          icon: "success",
+          title: "Login Successful",
+          text: "Redirecting...",
           timer: 1000,
           showConfirmButton: false,
         }).then(() => {
           navigate("/allListings");
         });
       }
-  
     } catch (error) {
       console.error(error);
-      
+
       if (error.status === 404) {
         Swal.fire({
           icon: "error",
@@ -65,7 +69,6 @@ function Login() {
       }
     }
   }
-  
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -73,7 +76,7 @@ function Login() {
         <h2 className="text-2xl font-bold text-center text-blue-600 mb-6">
           Welcome Back!!
         </h2>
-        <form onSubmit={handleSubmit(login)} className="space-y-4">
+        <form onSubmit={handleSubmit(loginUser)} className="space-y-4">
           <div>
             <label
               htmlFor="type"

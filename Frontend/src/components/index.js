@@ -15,6 +15,9 @@ import Listing from "./user/Listing";
 import CustomFacility from "./helper/CustomFacility";
 import CustomRent from "./helper/CustomRent";
 
+import AuthLayout from "./layout/AuthLayout";
+import NeedAcessLayout from "./layout/NeedAcessLayout";
+
 
 export {
     Home,
@@ -29,5 +32,7 @@ export {
     AllListing,
     Listing,
     OwnerSignUp,
-    OwnerDashboard
+    OwnerDashboard,
+    AuthLayout,
+    NeedAcessLayout
 }

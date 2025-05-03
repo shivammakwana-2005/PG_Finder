@@ -45,22 +45,22 @@ function UpdateListing() {
           }
         );
         console.log(result);
+        let data = result.data.data;
+        const facilities = data.facility.facilities;
+        const customFacilities = data.facility.customFacilities;
+        const rentCategories = data.rentCategories;
+  
+        data.customFacilities = customFacilities;
+        data.facilities = facilities;
+        data.rentCategories = rentCategories;
+        delete data.facility;
+  
+        setCustomFacilityArr(customFacilities);
+        setRentArr(rentCategories);
+        reset(data);
       } catch (error) {
         console.error(error.response.data.message);
       }
-      let data = result.data.data;
-      const facilities = data.facility.facilities;
-      const customFacilities = data.facility.customFacilities;
-      const rentCategories = data.rentCategories;
-
-      data.customFacilities = customFacilities;
-      data.facilities = facilities;
-      data.rentCategories = rentCategories;
-      delete data.facility;
-
-      setCustomFacilityArr(customFacilities);
-      setRentArr(rentCategories);
-      reset(data);
     }
     getData();
   }, []);

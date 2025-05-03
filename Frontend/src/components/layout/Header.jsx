@@ -1,6 +1,27 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { logout } from "../../../store/authSlice.js";
+
 function Header() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  async function logoutUser() {
+    try {
+      const result = await axios.get("http://localhost:3000/logout", {
+        withCredentials: true,
+      });
+      if (result.status == 200) {
+        dispatch(logout());
+        navigate("/home");
+      }
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  }
+
   return (
     <>
       <header className="bg-white shadow-md sticky top-0 z-50">
@@ -27,6 +48,7 @@ function Header() {
             <Link to="/signup" className="text-gray-700 hover:text-indigo-600">
               Sign Up
             </Link>
+            <div onClick={logoutUser} className="text-gray-700 hover:text-indigo-600">Logout</div>
           </nav>
         </div>
       </header>

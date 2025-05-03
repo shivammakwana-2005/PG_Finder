@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 function Listing() {
   const [data, setData] = useState(null);
   const { listingId } = useParams();
-
+  const navigate = useNavigate();
+  const userInfo = useSelector((state) => state.auth);
   useEffect(() => {
     async function getData() {
       try {
@@ -24,6 +28,29 @@ function Listing() {
     getData();
   }, [listingId]);
 
+  async function deleteListing(listingId) {
+    try {
+      const result = await axios.delete(
+        `http://localhost:3000/owner/listing/${listingId}`,
+        {
+          withCredentials: true,
+        }
+      );
+      if (result.status == 200) {
+        Swal.fire({
+          icon: "success",
+          title: "Listing Deleted Sucessfully",
+          text: "Redirecting...",
+          timer: 1000,
+          showConfirmButton: false,
+        }).then(() => {
+          navigate("/mylistings");
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
   // Loading Skeleton
   if (!data)
     return (
@@ -47,7 +74,7 @@ function Listing() {
     );
 
   return (
-    <div className="max-w-3xl mx-auto bg-white shadow-2xl rounded-2xl p-8 mt-10 space-y-6 border border-gray-200 min-h-[500px]">
+    <div className="max-w-3xl mx-auto bg-white shadow-2xl rounded-2xl p-8 mt-10 space-y-6 border border-gray-200">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
         <h2 className="text-3xl font-bold text-gray-800">{data?.name}</h2>
         <span className="text-sm bg-gradient-to-r from-pink-400 to-purple-500 text-white px-4 py-1 rounded-full mt-2 sm:mt-0">
@@ -110,6 +137,22 @@ function Listing() {
               {cf}
             </span>
           ))}
+          {userInfo.type === "owner" && userInfo.id === data.owner && (
+            <div className="flex gap-3 mt-4 w-full">
+              <button
+                onClick={() => navigate(`/updateListing/${data._id}`)}
+                className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-xl shadow-sm transition duration-200 w-full"
+              >
+                Update Listing
+              </button>
+              <button
+                onClick={() => deleteListing(data._id)}
+                className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-xl shadow-sm transition duration-200 w-full"
+              >
+                Delete Listing
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
