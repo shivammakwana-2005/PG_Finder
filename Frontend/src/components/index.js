@@ -18,6 +18,10 @@ import CustomRent from "./helper/CustomRent";
 import AuthLayout from "./layout/AuthLayout";
 import NeedAcessLayout from "./layout/NeedAcessLayout";
 
+import Review from "./user/Review";
+import ShowReview from "./user/ShowReview";
+import OwnerReview from "./owner/OwnerReview";
+import Rating from "./helper/Rating";
 
 export {
     Home,
@@ -34,5 +38,9 @@ export {
     OwnerSignUp,
     OwnerDashboard,
     AuthLayout,
-    NeedAcessLayout
+    NeedAcessLayout,
+    Review,
+    ShowReview,
+    OwnerReview,
+    Rating
 }

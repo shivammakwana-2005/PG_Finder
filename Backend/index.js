@@ -8,7 +8,7 @@ import cors from "cors";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 
-import { Listing, Owner, User } from "./model/index.js";
+import { Listing, Owner, User, Review } from "./model/index.js";
 import {
   hashPassword,
   compareHash,
@@ -16,6 +16,7 @@ import {
   verifyToken,
   verifyRole,
 } from "./auth/index.js";
+import { getAvgRating } from "./utils/index.js";
 
 const app = express();
 const port = 3000;
@@ -45,6 +46,7 @@ async function main() {
   console.log("db connneted sucessfully");
 }
 
+// user routes
 app.post("/user/login", async (req, res) => {
   const data = req.body;
   const { password, email } = data;
@@ -104,6 +106,8 @@ app.post("/user/signup", async (req, res) => {
 
   res.status(200).json({ message: "User Registred Suceesfully", data: result });
 });
+
+// owner routes
 
 app.post("/owner/login", async (req, res) => {
   const data = req.body;
@@ -166,24 +170,133 @@ app.post("/owner/signup", async (req, res) => {
     .json({ message: "Owner Registred Suceesfully", data: result });
 });
 
+// listing routes
 app.get("/listing", verifyToken, async (req, res) => {
-  const result = await Listing.find();
+  const result = await Listing.find().lean();
   if (!result) {
     res.status(404).json({ message: "No Listing Found!!!" });
     return;
   }
+  await Promise.all(
+    result.map(async (listing) => {
+      listing.rating = await getAvgRating(listing._id);
+    })
+  );
   res.status(200).json({ message: "Listings Sent Sucessfully", data: result });
 });
 
 app.get("/listing/:listingId", verifyToken, async (req, res) => {
   const id = req.params.listingId;
-  const result = await Listing.findById(id);
+  const result = await Listing.findById(id).lean();
   if (!result) res.status(404).json({ message: "Listing Not Found" });
+  result.rating = await getAvgRating(id);
   res
     .status(200)
     .json({ message: "Listing Data Recived Succesfully", data: result });
 });
 
+// listing -> review routes
+app.post(
+  "/listing/:listingId/review/addReview",
+  verifyToken,
+  verifyRole("user"),
+  async (req, res) => {
+    const listingId = req.params.listingId;
+    const review = await Review(req.body);
+    review.listing = listingId;
+    review.user = req.id;
+    await review.save();
+
+    const listing = await Listing.findById(listingId);
+    listing.review.push(review._id);
+    await listing.save();
+
+    res.status(200).json({ message: "Thanks For Feedback!!" });
+  }
+);
+
+app.get(
+  "/listing/:listingId/review/getReview",
+  verifyToken,
+  async (req, res) => {
+    try {
+      const listingId = req.params.listingId;
+
+      const reviews = await Review.find({ listing: listingId }).populate(
+        "user",
+        "username"
+      );
+
+      if (!reviews || reviews.length === 0) {
+        return res.status(404).json({ message: "No Reviews Found" });
+      }
+      res
+        .status(200)
+        .json({ message: "All Reviews Fetched Successfully", data: reviews });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ message: "Server Error", error: error.message });
+    }
+  }
+);
+
+app.delete(
+  "/listing/:listingId/review/:reviewId",
+  verifyToken,
+  async (req, res) => {
+    const listingId = req.params.listingId;
+    const reviewId = req.params.reviewId;
+
+    const review = await Review.findByIdAndDelete(reviewId);
+    const listing = await Listing.findById(listingId);
+    listing.review = listing.review.filter((review) => review._id != reviewId);
+    await listing.save();
+
+    res
+      .status(200)
+      .json({ message: "Review Deleted Suceesfully", data: review });
+  }
+);
+
+app.get(
+  "/listing/:listingId/review/avgRating",
+  verifyToken,
+  async (req, res) => {
+    const listingId = req.params.listingId;
+    const result = await getAvgRating(listingId);
+    if (result != -1) res.status(200).json({ data: result });
+  }
+);
+
+app.get(
+  "/listing/:listingId/review/:rating",
+  verifyToken,
+  verifyRole("owner"),
+  async (req, res) => {
+    const listingId = req.params.listingId;
+    const rating = req.params.rating;
+
+    let reviews = null;
+    if (rating == 0)
+      reviews = await Review.find({ listing: listingId }).populate(
+        "user",
+        "username"
+      );
+    else
+      reviews = await Review.find({
+        listing: listingId,
+        rating: rating,
+      }).populate("user", "username");
+
+    if (!reviews || reviews.length == 0) {
+      res.status(200).json({ message: "No Review Found", data: [] });
+      return;
+    }
+    res.status(200).json({ message: "Review Found", data: reviews });
+  }
+);
+
+// listing -> owner routes
 app.get(
   "/owner/listing",
   verifyToken,
@@ -249,7 +362,7 @@ app.delete(
   verifyRole("owner"),
   async (req, res) => {
     const id = req.params.listingId;
-    console.log("id is",id);
+    console.log("id is", id);
     const result = await Listing.findByIdAndDelete(id);
     console.log(result);
     if (!result) {
@@ -257,8 +370,7 @@ app.delete(
       return;
     }
     const owner = await Owner.findById(req.id);
-    owner.listings = owner.listings.filter((listingId)=>listingId!=id);
-    console.log(owner.listings);
+    owner.listings = owner.listings.filter((listingId) => listingId != id);
     await owner.save();
     res
       .status(200)
@@ -266,9 +378,9 @@ app.delete(
   }
 );
 
-app.get('/logout', (req, res) => {
-  res.clearCookie('token', {
+app.get("/logout", (req, res) => {
+  res.clearCookie("token", {
     httpOnly: true,
   });
-  res.status(200).json({ message: 'Logged out successfully' });
+  res.status(200).json({ message: "Logged out successfully" });
 });

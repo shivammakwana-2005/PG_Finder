@@ -4,12 +4,15 @@ import axios from "axios";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import {Review,ShowReview,Rating,OwnerReview} from "../index.js"
 
 function Listing() {
   const [data, setData] = useState(null);
+  const [fetchReview, setFetchReview] = useState(false);
   const { listingId } = useParams();
   const navigate = useNavigate();
   const userInfo = useSelector((state) => state.auth);
+
   useEffect(() => {
     async function getData() {
       try {
@@ -74,69 +77,88 @@ function Listing() {
     );
 
   return (
-    <div className="max-w-3xl mx-auto bg-white shadow-2xl rounded-2xl p-8 mt-10 space-y-6 border border-gray-200">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-        <h2 className="text-3xl font-bold text-gray-800">{data?.name}</h2>
-        <span className="text-sm bg-gradient-to-r from-pink-400 to-purple-500 text-white px-4 py-1 rounded-full mt-2 sm:mt-0">
-          {data?.pgType} - {data?.genderType}
-        </span>
-      </div>
-      <p className="text-gray-600 text-sm">
-        <strong>📍 Address:</strong> {data?.address}
-      </p>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-        <div className="text-sm text-gray-700">
-          <div>
-            <strong>
-              💸 Rent:{" "}
-              {new Intl.NumberFormat("en-IN", {
-                style: "currency",
-                currency: "INR",
-              }).format(data?.minRent)}{" "}
-              -{" "}
-              {new Intl.NumberFormat("en-IN", {
-                style: "currency",
-                currency: "INR",
-              }).format(data?.maxRent)}
-            </strong>
-            <br />
-            <strong>👥 Capacity:</strong> {data?.capacity}
+    <>
+      <div className="max-w-3xl mx-auto space-y-10 mt-10">
+        {/* PG Details Card */}
+        <div className="bg-white shadow-2xl rounded-2xl p-8 space-y-6 border border-gray-200">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+            <h2 className="text-3xl font-bold text-gray-800">{data?.name}</h2>
+            <span className="text-sm bg-gradient-to-r from-pink-400 to-purple-500 text-white px-4 py-1 rounded-full mt-2 sm:mt-0">
+              {data?.pgType} - {data?.genderType}
+            </span>
           </div>
-        </div>
-      </div>
-      <div>
-        <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          🏷 Rent Categories
-        </h3>
-        <ul className="space-y-1 text-sm text-gray-700 list-disc list-inside">
-          {data?.rentCategories.map((item, index) => (
-            <li key={index}>
-              ₹{item.rent} - {item.description}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          ✨ Facilities
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {data?.facility.facilities.map((f, index) => (
-            <span
-              key={index}
-              className="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full"
-            >
-              {f}
-            </span>
-          ))}
-          {data?.facility?.customFacilities.map((cf, index) => (
-            <span
-              key={index}
-              className="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full"
-            >
-              {cf}
-            </span>
-          ))}
+
+          <p className="text-gray-600 text-sm">
+            <strong>📍 Address:</strong> {data?.address}
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <div className="text-sm text-gray-700">
+              <strong>
+                💸 Rent:{" "}
+                {new Intl.NumberFormat("en-IN", {
+                  style: "currency",
+                  currency: "INR",
+                }).format(data?.minRent)}{" "}
+                -{" "}
+                {new Intl.NumberFormat("en-IN", {
+                  style: "currency",
+                  currency: "INR",
+                }).format(data?.maxRent)}
+              </strong>
+              <br />
+              <strong>👥 Capacity:</strong> {data?.capacity}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-gray-800 mb-2">
+              🏷 Rent Categories
+            </h3>
+            <ul className="space-y-1 text-sm text-gray-700 list-disc list-inside">
+              {data?.rentCategories.map((item, index) => (
+                <li key={index}>
+                  ₹{item.rent} - {item.description}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-gray-800 mb-2">
+              ✨ Facilities
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {data?.facility.facilities.map((f, index) => (
+                <span
+                  key={index}
+                  className="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full"
+                >
+                  {f}
+                </span>
+              ))}
+              {data?.facility?.customFacilities.map((cf, index) => (
+                <span
+                  key={index}
+                  className="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full"
+                >
+                  {cf}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* ⭐️ Rating Section at the Bottom with Label */}
+          <div className="mt-4">
+            <h3 className="text-lg font-semibold text-gray-800 mb-2">
+              ⭐️ Rating
+            </h3>
+            <div className="flex items-center justify-between">
+              <Rating fetchReview={fetchReview} listingId={listingId} />
+            </div>
+          </div>
+
+          {/* Owner buttons */}
           {userInfo.type === "owner" && userInfo.id === data.owner && (
             <div className="flex gap-3 mt-4 w-full">
               <button
@@ -154,8 +176,23 @@ function Listing() {
             </div>
           )}
         </div>
+
+        {userInfo.type === "owner" && userInfo.id === data.owner ? (
+          <>
+            {/* owner review dashboard */}
+            <OwnerReview listingId={data._id} />
+          </>
+        ) : (
+          <>
+            {/* Review Section */}
+            <Review listingId={data._id} setFetchReview={setFetchReview} />
+
+            {/* Show Reivew */}
+            <ShowReview listingId={data._id} fetchReview={fetchReview} />
+          </>
+        )}
       </div>
-    </div>
+    </>
   );
 }
 
