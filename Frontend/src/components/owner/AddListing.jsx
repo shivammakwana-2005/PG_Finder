@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
-import CustomFacility from "../helper/CustomFacility";
-import CustomRent from "../helper/CustomRent";
+import { CustomFacility, CustomRent } from "../index.js";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 

@@ -4,6 +4,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 
 function Review({ listingId,setFetchReview }) {
+  console.log("review component re render",Math.random());
   const {
     register,
     handleSubmit,
@@ -35,7 +36,9 @@ function Review({ listingId,setFetchReview }) {
           showConfirmButton: false,
         });
       }
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (

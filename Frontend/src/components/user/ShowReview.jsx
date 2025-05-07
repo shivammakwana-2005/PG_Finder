@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
 
-function ShowReview({ listingId, fetchReview }) {
+function ShowReview({ listingId, fetchReview,setFetchReview }) {
+  console.log("show review componenet re render",Math.random());
   const [reviews, setReviews] = useState([]);
-  const [fetchFlag, setFetchFlag] = useState(false);
   const userInfo = useSelector((state) => state.auth);
 
   async function getData() {
@@ -15,12 +15,13 @@ function ShowReview({ listingId, fetchReview }) {
       }
     );
     if (result.status == 200) {
+      console.log(result);
       setReviews(result.data.data);
     }
   }
   useEffect(() => {
     getData();
-  }, [listingId, fetchReview, fetchFlag]);
+  }, [listingId, fetchReview]);
 
   async function deleteReview(reviewId) {
     const result = await axios.delete(
@@ -29,7 +30,7 @@ function ShowReview({ listingId, fetchReview }) {
         withCredentials: true,
       }
     );
-    if (result.status == 200) setFetchFlag((prev) => !prev);
+    if (result.status == 200) setFetchReview((prev) => !prev);
   }
 
   return (

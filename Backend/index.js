@@ -172,24 +172,62 @@ app.post("/owner/signup", async (req, res) => {
 
 // listing routes
 app.get("/listing", verifyToken, async (req, res) => {
-  const result = await Listing.find().lean();
+  const result = await Listing.find();
   if (!result) {
     res.status(404).json({ message: "No Listing Found!!!" });
     return;
   }
-  await Promise.all(
-    result.map(async (listing) => {
-      listing.rating = await getAvgRating(listing._id);
-    })
-  );
   res.status(200).json({ message: "Listings Sent Sucessfully", data: result });
+});
+
+app.post("/listing/search/filter", verifyToken, async (req, res) => {
+  let query = req.body.query;
+  const filter = req.body.filter;
+  filter.range = parseInt(filter.range);
+  filter.rating = filter.rating == "" ? 0 : parseInt(filter.rating);
+  query = query.trim();
+  console.log(filter);
+
+  const matchConditions = [];
+
+  if (query !== "") {
+    matchConditions.push({
+      $or: [
+        { name: { $regex: `^${query}`, $options: "i" } },
+        { address: { $regex: query, $options: "i" } },
+      ],
+    });
+  }
+
+  if (filter.pgType !== "") {
+    matchConditions.push({ pgType: filter.pgType });
+  }
+
+  if (filter.genderType !== "") {
+    matchConditions.push({ genderType: filter.genderType });
+  }
+
+  if (filter.range) {
+    matchConditions.push({ minRent: { $gte: filter.range } });
+  }
+
+  if (filter.rating!=0) {
+    matchConditions.push({ rating: filter.rating });
+  }
+
+  const result = await Listing.find({
+    $and: matchConditions,
+  });
+
+  if (result) {
+    res.status(200).json({ message: "Match Found", data: result });
+  }
 });
 
 app.get("/listing/:listingId", verifyToken, async (req, res) => {
   const id = req.params.listingId;
-  const result = await Listing.findById(id).lean();
+  const result = await Listing.findById(id);
   if (!result) res.status(404).json({ message: "Listing Not Found" });
-  result.rating = await getAvgRating(id);
   res
     .status(200)
     .json({ message: "Listing Data Recived Succesfully", data: result });
@@ -209,6 +247,7 @@ app.post(
 
     const listing = await Listing.findById(listingId);
     listing.review.push(review._id);
+    listing.rating = await getAvgRating(listingId);
     await listing.save();
 
     res.status(200).json({ message: "Thanks For Feedback!!" });
@@ -222,10 +261,14 @@ app.get(
     try {
       const listingId = req.params.listingId;
 
-      const reviews = await Review.find({ listing: listingId }).populate(
-        "user",
-        "username"
-      );
+      const listing = await Listing.findById(listingId).populate({
+        path: "review",
+        populate: {
+          path: "user",
+          select: "name username",
+        },
+      });
+      const reviews = listing.review;
 
       if (!reviews || reviews.length === 0) {
         return res.status(404).json({ message: "No Reviews Found" });
@@ -250,6 +293,7 @@ app.delete(
     const review = await Review.findByIdAndDelete(reviewId);
     const listing = await Listing.findById(listingId);
     listing.review = listing.review.filter((review) => review._id != reviewId);
+    listing.rating = await getAvgRating(listingId);
     await listing.save();
 
     res

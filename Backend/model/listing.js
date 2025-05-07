@@ -24,6 +24,12 @@ const listingSchema = new Schema({
     min: 1,
     required: true,
   },
+  rating:{
+    type:Number,
+    default:0,
+    min:1,
+    max:5
+  },
   genderType: {
     type: String,
     enum: ["male", "female"],

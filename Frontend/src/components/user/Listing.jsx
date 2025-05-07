@@ -188,7 +188,7 @@ function Listing() {
             <Review listingId={data._id} setFetchReview={setFetchReview} />
 
             {/* Show Reivew */}
-            <ShowReview listingId={data._id} fetchReview={fetchReview} />
+            <ShowReview listingId={data._id} fetchReview={fetchReview} setFetchReview={setFetchReview} />
           </>
         )}
       </div>
