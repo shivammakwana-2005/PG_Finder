@@ -77,12 +77,6 @@ function OwnerReview({ listingId }) {
               <p className="font-semibold text-sm text-gray-500">
                 by @{review.user.username}
               </p>
-              <button
-                onClick={() => deleteReview(review._id)}
-                className="mt-3 inline-block px-4 py-1.5 text-sm font-medium text-white bg-red-500 rounded-lg shadow hover:bg-red-600 transition-colors duration-200"
-              >
-                Delete
-              </button>
             </div>
           ))
         )}

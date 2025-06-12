@@ -1,8 +1,10 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { useDispatch } from "react-redux";
+import { login } from "../../../store/authSlice";
 
 function OwnerSignUp() {
   const {
@@ -10,6 +12,8 @@ function OwnerSignUp() {
     handleSubmit,
     formState: { isSubmitting, errors },
   } = useForm();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   async function signUp(data) {
     try {
@@ -29,7 +33,9 @@ function OwnerSignUp() {
           timer: 1000,
           showConfirmButton: false,
         }).then(() => {
-          navigate("/allListings");
+          const { id, email } = result.data.data;
+          dispatch(login({ id, email, type: "owner" }));
+          navigate("/myListings");
         });
       }
     } catch (error) {

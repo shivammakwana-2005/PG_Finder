@@ -1,2 +1,16 @@
 import getAvgRating from "./getAvgRating.js";
-export {getAvgRating}
+import { uploadOnCloudinary,deleteFromCloudinary } from "./cloudinary.js";
+import { upload } from "./localUpload.js";
+import sendMail from "./mail.js";
+import { uploadMultipleFiles } from "./uploadMultiple.js";
+import redisClient from "./redis.js";
+
+export {
+  getAvgRating,
+  uploadMultipleFiles,
+  upload,
+  uploadOnCloudinary,
+  sendMail,
+  redisClient,
+  deleteFromCloudinary
+};

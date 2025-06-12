@@ -18,6 +18,8 @@ import {
   OwnerDashboard,
   AuthLayout,
   NeedAcessLayout,
+  ForgetPassword,
+  ResetPassword,
 } from "./components/index.js";
 
 const root = createRoot(document.getElementById("root"));
@@ -31,17 +33,12 @@ root.render(
           <Route path="/login" element={<Login />} />
           <Route path="/userSignup" element={<UserSignUp />} />
           <Route path="/ownerSignup" element={<OwnerSignUp />} />
+          <Route path="/forget-password" element={<ForgetPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/" element={<Home />} />
 
           {/* App Layout */}
           <Route path="/" element={<App />}>
-            <Route
-              path="home"
-              element={
-                <AuthLayout>
-                  <Home />
-                </AuthLayout>
-              }
-            />
             <Route
               path="allListings"
               element={

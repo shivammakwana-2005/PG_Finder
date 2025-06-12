@@ -4,11 +4,13 @@ import axios from "axios";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import {Review,ShowReview,Rating,OwnerReview} from "../index.js"
+import { Review, ShowReview, Rating, OwnerReview } from "../index.js";
+import MyImg from "../layout/MyImg.jsx";
 
 function Listing() {
   const [data, setData] = useState(null);
   const [fetchReview, setFetchReview] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const { listingId } = useParams();
   const navigate = useNavigate();
   const userInfo = useSelector((state) => state.auth);
@@ -95,16 +97,8 @@ function Listing() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             <div className="text-sm text-gray-700">
               <strong>
-                💸 Rent:{" "}
-                {new Intl.NumberFormat("en-IN", {
-                  style: "currency",
-                  currency: "INR",
-                }).format(data?.minRent)}{" "}
-                -{" "}
-                {new Intl.NumberFormat("en-IN", {
-                  style: "currency",
-                  currency: "INR",
-                }).format(data?.maxRent)}
+                💸 Rent: &#8377;{data?.minRent.toLocaleString()} - &#8377;
+                {data?.maxRent.toLocaleString()}
               </strong>
               <br />
               <strong>👥 Capacity:</strong> {data?.capacity}
@@ -118,7 +112,8 @@ function Listing() {
             <ul className="space-y-1 text-sm text-gray-700 list-disc list-inside">
               {data?.rentCategories.map((item, index) => (
                 <li key={index}>
-                  ₹{item.rent} - {item.description}
+                  ₹{item.rent} - {item.description}&nbsp;&nbsp;&nbsp;
+                  <b className="text-red-400">{item.beds} Beds Available!!</b>
                 </li>
               ))}
             </ul>
@@ -168,14 +163,27 @@ function Listing() {
                 Update Listing
               </button>
               <button
-                onClick={() => deleteListing(data._id)}
+                onClick={() => {
+                  deleteListing(data._id);
+                  setDeleting(true);
+                }}
                 className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-xl shadow-sm transition duration-200 w-full"
               >
-                Delete Listing
+                {deleting ? "Deleting......" : "Delete Listing"}
               </button>
             </div>
           )}
         </div>
+
+        {data.images && data.images.length > 0 ? (
+          <div>
+            {data.images.map((image, index) => (
+              <MyImg key={index} img={image} />
+            ))}
+          </div>
+        ) : (
+          ""
+        )}
 
         {userInfo.type === "owner" && userInfo.id === data.owner ? (
           <>
@@ -188,7 +196,11 @@ function Listing() {
             <Review listingId={data._id} setFetchReview={setFetchReview} />
 
             {/* Show Reivew */}
-            <ShowReview listingId={data._id} fetchReview={fetchReview} setFetchReview={setFetchReview} />
+            <ShowReview
+              listingId={data._id}
+              fetchReview={fetchReview}
+              setFetchReview={setFetchReview}
+            />
           </>
         )}
       </div>

@@ -1,10 +1,10 @@
-import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
-import { login } from "../../../store/authSlice.js";
+import { login,logout } from "../../../store/authSlice.js";
 import { useDispatch } from "react-redux";
+import { Link } from "react-router-dom";
 
 function Login() {
   const navigate = useNavigate();
@@ -15,6 +15,8 @@ function Login() {
     setError,
     formState: { isSubmitting, errors },
   } = useForm();
+
+  
   async function loginUser(data) {
     const type = data.type;
     try {
@@ -31,9 +33,10 @@ function Login() {
 
       console.log(result);
 
-      // ✅ Only if result is successful
-      // const { type, id, email } = result.data.data;
       if (result.status === 200) {
+        // remove old login data from store
+        dispatch(logout());
+        console.log(result);
         const { id, email, type } = result.data.data;
         dispatch(login({ id, email, type }));
         Swal.fire({
@@ -43,7 +46,8 @@ function Login() {
           timer: 1000,
           showConfirmButton: false,
         }).then(() => {
-          navigate("/allListings");
+          if(type==="user")  navigate("/allListings");
+          if(type==="owner") navigate("/myListings");
         });
       }
     } catch (error) {
@@ -155,6 +159,7 @@ function Login() {
           >
             {isSubmitting ? "Logging in..." : "Log In"}
           </button>
+          <Link to="/forget-password">forget password??</Link>
         </form>
       </div>
     </div>

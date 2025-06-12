@@ -1,13 +1,14 @@
 import "./App.css";
 import { Header, Footer } from "./components/index";
 import { Outlet } from "react-router-dom";
-
+// import Test from "../../test";
 function App() {
-  return(
+  return (
     <>
-      <Header/>
-      <Outlet/>
-      <Footer/>
+      <Header />
+      <Outlet />
+      <Footer />
+      {/* <Test/> */}
     </>
   );
 }

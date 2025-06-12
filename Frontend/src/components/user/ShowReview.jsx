@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
 
-function ShowReview({ listingId, fetchReview,setFetchReview }) {
-  console.log("show review componenet re render",Math.random());
+function ShowReview({ listingId, fetchReview, setFetchReview }) {
+  console.log("show review componenet re render", Math.random());
   const [reviews, setReviews] = useState([]);
   const userInfo = useSelector((state) => state.auth);
 
@@ -15,7 +15,6 @@ function ShowReview({ listingId, fetchReview,setFetchReview }) {
       }
     );
     if (result.status == 200) {
-      console.log(result);
       setReviews(result.data.data);
     }
   }
@@ -44,13 +43,12 @@ function ShowReview({ listingId, fetchReview,setFetchReview }) {
             No reviews found.
           </div>
         ) : (
-          reviews.map((review, index) => (
-            <div
+          reviews.map((review, index) => {
+            return <div
               key={index}
               className="bg-white shadow-md rounded-xl p-4 my-4 border border-gray-200 w-full mx-auto"
             >
               <p className="text-gray-800 text-base mb-2">{review.text}</p>
-
               <div className="flex items-center justify-between">
                 <div
                   className="starability-result"
@@ -60,7 +58,7 @@ function ShowReview({ listingId, fetchReview,setFetchReview }) {
               </div>
               <br />
               <p className="font-semibold text-sm text-gray-500">
-                by @{review.user.username}
+                by @{review.user.username} 
               </p>
               {review.user._id == userInfo.id && (
                 <button
@@ -70,8 +68,8 @@ function ShowReview({ listingId, fetchReview,setFetchReview }) {
                   Delete
                 </button>
               )}
-            </div>
-          ))
+            </div>;
+          })
         )}
       </div>
     </>

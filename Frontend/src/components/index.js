@@ -23,6 +23,8 @@ import Rating from "./helper/Rating";
 import AuthLayout from "./layout/AuthLayout";
 import NeedAcessLayout from "./layout/NeedAcessLayout";
 
+import ForgetPassword from "./general/ForgetPassword";
+import ResetPassword from "./general/ResetPassword";
 
 export {
     Home,
@@ -43,5 +45,7 @@ export {
     Review,
     ShowReview,
     OwnerReview,
-    Rating
+    Rating,
+    ForgetPassword,
+    ResetPassword
 }

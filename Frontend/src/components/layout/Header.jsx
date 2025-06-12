@@ -3,11 +3,14 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { logout } from "../../../store/authSlice.js";
+import { persistor } from "../../../store/store.js";
 
 function Header() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const userInfo = useSelector((state) => state.auth);
   async function logoutUser() {
     try {
       const result = await axios.get("http://localhost:3000/logout", {
@@ -15,10 +18,70 @@ function Header() {
       });
       if (result.status == 200) {
         dispatch(logout());
-        navigate("/home");
+        persistor.purge().then(() => {
+          localStorage.removeItem("persist:auth");
+        });
+        navigate("/");
       }
     } catch (error) {
       console.error("Logout failed", error);
+    }
+  }
+
+  async function delActUser() {
+    try {
+      const result = await axios.delete(
+        `http://localhost:3000/user/${userInfo.id}/deleteAccount`,
+        {
+          withCredentials: true,
+        }
+      );
+      if (result.status == 200) {
+        dispatch(logout());
+        navigate("/");
+      }
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  }
+
+  async function delActOwner() {
+    try {
+      const result = await axios.delete(
+        `http://localhost:3000/owner/${userInfo.id}/deleteAccount`,
+        {
+          withCredentials: true,
+        }
+      );
+      if (result.status == 200) {
+        dispatch(logout());
+        navigate("/");
+      }
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  }
+
+  const navigationArr = [];
+
+  if (userInfo.authStatus) {
+    if (userInfo.type === "user") {
+      navigationArr.push({
+        name: "Home",
+        link: "/allListings",
+      });
+      navigationArr.push({ name: "Logout", action: logoutUser });
+      navigationArr.push({ name: "DeleteAccount", action: delActUser });
+    } else if (userInfo.type === "owner") {
+      navigationArr.push({
+        name: "Home",
+        link: "/myListings",
+      });
+      navigationArr.push({ name: "Add PG", link: "/createListing" });
+      navigationArr.push({ name: "Logout", action: logoutUser });
+      navigationArr.push({ name: "DeleteAccount", action: delActOwner });
+    } else {
+      navigationArr.push({ name: "Login", link: "/login" });
     }
   }
 
@@ -33,22 +96,25 @@ function Header() {
 
           {/* Navigation */}
           <nav className="space-x-6 hidden md:flex">
-            <Link to="/home" className="text-gray-700 hover:text-indigo-600">
-              Home
-            </Link>
-            <Link
-              to="/createListing"
-              className="text-gray-700 hover:text-indigo-600"
-            >
-              Add PG
-            </Link>
-            <Link to="/login" className="text-gray-700 hover:text-indigo-600">
-              Login
-            </Link>
-            <Link to="/signup" className="text-gray-700 hover:text-indigo-600">
-              Sign Up
-            </Link>
-            <div onClick={logoutUser} className="text-gray-700 hover:text-indigo-600">Logout</div>
+            {navigationArr.map((item, index) => (
+              <div key={index}>
+                {item.action ? (
+                  <button
+                    onClick={item.action}
+                    className="text-gray-700 hover:text-indigo-600"
+                  >
+                    {item.name}
+                  </button>
+                ) : (
+                  <Link
+                    to={item.link}
+                    className="text-gray-700 hover:text-indigo-600"
+                  >
+                    {item.name}
+                  </Link>
+                )}
+              </div>
+            ))}
           </nav>
         </div>
       </header>

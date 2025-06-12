@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Search, Filter, Trash2 } from "lucide-react";
+import { useSelector } from "react-redux";
 
 function AllListing() {
+  const userData = useSelector((state) => state.auth);
   const [listings, setListings] = useState([]);
   const [fetchFlag, setFetchFlag] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -70,7 +72,6 @@ function AllListing() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
-
       <div className="mb-6 m-auto p-4 bg-white rounded-xl shadow-md flex gap-3 items-stretch">
         {/* Search Input (Tall) */}
         <div className="flex flex-col justify-center">
@@ -214,7 +215,7 @@ function AllListing() {
                 {listing.rating != 0 ? (
                   <div
                     className="starability-result"
-                    data-rating={parseInt(listing.rating)}
+                    data-rating={parseInt(listing.rating)|| 0}
                     aria-label={`Rated ${parseInt(listing.rating)} stars`}
                   ></div>
                 ) : (

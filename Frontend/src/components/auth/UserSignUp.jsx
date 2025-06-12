@@ -1,10 +1,13 @@
-import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { useDispatch } from "react-redux";
+import { login } from "../../../store/authSlice";
+
 function UserSignUp() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const {
     register,
     handleSubmit,
@@ -29,6 +32,8 @@ function UserSignUp() {
           timer: 1000,
           showConfirmButton: false,
         }).then(() => {
+          const { id, email } = result.data.data;
+          dispatch(login({ id, email, type: "user" }));
           navigate("/allListings");
         });
       }
@@ -84,8 +89,7 @@ function UserSignUp() {
               {...register("email", {
                 required: "Email is required!",
                 pattern: {
-                  value:
-                    /^(?=[^@]*\d)[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                  value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                   message: "Invalid email address",
                 },
               })}

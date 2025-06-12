@@ -26,7 +26,6 @@ const listingSchema = new Schema({
   },
   rating:{
     type:Number,
-    default:0,
     min:1,
     max:5
   },
@@ -66,6 +65,10 @@ const listingSchema = new Schema({
           required: true,
           maxlength: 100,
         },
+        beds:{
+          type:Number,
+          // required:true
+        }
       },
     ],
     required: true,
@@ -80,6 +83,39 @@ const listingSchema = new Schema({
       ref: "Review",
     },
   ],
+  images:{
+    type:[{
+      original_filename:{
+        type:String,
+        required:true
+      },
+      secure_url:{
+        type:String,
+        required:true
+      },
+      url:{
+        type:String,
+      },
+      public_id:{
+        type:String,
+        required:true
+      },
+      bytes:{
+        type:Number,
+        required:true
+      },
+      format:{
+        type:String,
+        required:true
+      },
+      hight:{
+        type:Number,
+      },
+      width:{
+        type:Number,
+      }
+    }]
+  }
 });
 
 const Listing = mongoose.model("Listing", listingSchema);
