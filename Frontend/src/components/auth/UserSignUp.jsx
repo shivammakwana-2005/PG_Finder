@@ -17,7 +17,7 @@ function UserSignUp() {
   async function signUp(data) {
     try {
       const result = await axios.post(
-        "/API/user/signup",
+        "https://pgfinder-ugm9.onrender.com/user/signup",
         data,
         {
           withCredentials: true,
