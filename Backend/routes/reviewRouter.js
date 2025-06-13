@@ -7,19 +7,29 @@ import {
   deleteReview,
 } from "../controller/reviewController.js";
 import { verifyToken, verifyRole } from "../auth/index.js";
-
+import wrapAsync from "../utils/wrapAsync.js";
 
 const reviewRouter = express.Router({ mergeParams: true });
 
-reviewRouter.post("/addReview", verifyToken, verifyRole("user"), addReview);
-reviewRouter.get("/getReview", verifyToken, getReviews);
+reviewRouter.post(
+  "/addReview",
+  verifyToken,
+  verifyRole("user"),
+  wrapAsync(addReview)
+);
+reviewRouter.get("/getReview", verifyToken, wrapAsync(getReviews));
 reviewRouter.delete(
   "/:reviewId",
   verifyToken,
   verifyRole("user"),
-  deleteReview
+  wrapAsync(deleteReview)
 );
-reviewRouter.get("/avgRating", verifyToken, averageRating);
-reviewRouter.get("/:rating", verifyToken, verifyRole("owner"), sortReviews);
+reviewRouter.get("/avgRating", verifyToken, wrapAsync(averageRating));
+reviewRouter.get(
+  "/:rating",
+  verifyToken,
+  verifyRole("owner"),
+  wrapAsync(sortReviews)
+);
 
 export default reviewRouter;

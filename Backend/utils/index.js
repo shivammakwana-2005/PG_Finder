@@ -4,6 +4,7 @@ import { upload } from "./localUpload.js";
 import sendMail from "./mail.js";
 import { uploadMultipleFiles } from "./uploadMultiple.js";
 import redisClient from "./redis.js";
+import wrapAsync from "./wrapAsync.js";
 
 export {
   getAvgRating,
@@ -12,5 +13,6 @@ export {
   uploadOnCloudinary,
   sendMail,
   redisClient,
-  deleteFromCloudinary
+  deleteFromCloudinary,
+  wrapAsync
 };

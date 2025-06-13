@@ -24,10 +24,10 @@ const listingSchema = new Schema({
     min: 1,
     required: true,
   },
-  rating:{
-    type:Number,
-    min:1,
-    max:5
+  rating: {
+    type: Number,
+    min: 1,
+    max: 5,
   },
   genderType: {
     type: String,
@@ -50,8 +50,8 @@ const listingSchema = new Schema({
         default: [],
       },
     },
-    required: true
-  },  
+    required: true,
+  },
   rentCategories: {
     type: [
       {
@@ -65,10 +65,10 @@ const listingSchema = new Schema({
           required: true,
           maxlength: 100,
         },
-        beds:{
-          type:Number,
+        beds: {
+          type: Number,
           // required:true
-        }
+        },
       },
     ],
     required: true,
@@ -83,39 +83,41 @@ const listingSchema = new Schema({
       ref: "Review",
     },
   ],
-  images:{
-    type:[{
-      original_filename:{
-        type:String,
-        required:true
+  images: {
+    type: [
+      {
+        original_filename: {
+          type: String,
+          required: true,
+        },
+        secure_url: {
+          type: String,
+          required: true,
+        },
+        url: {
+          type: String,
+        },
+        public_id: {
+          type: String,
+          required: true,
+        },
+        bytes: {
+          type: Number,
+          required: true,
+        },
+        format: {
+          type: String,
+          required: true,
+        },
+        height: {
+          type: Number,
+        },
+        width: {
+          type: Number,
+        },
       },
-      secure_url:{
-        type:String,
-        required:true
-      },
-      url:{
-        type:String,
-      },
-      public_id:{
-        type:String,
-        required:true
-      },
-      bytes:{
-        type:Number,
-        required:true
-      },
-      format:{
-        type:String,
-        required:true
-      },
-      hight:{
-        type:Number,
-      },
-      width:{
-        type:Number,
-      }
-    }]
-  }
+    ],
+  },
 });
 
 const Listing = mongoose.model("Listing", listingSchema);

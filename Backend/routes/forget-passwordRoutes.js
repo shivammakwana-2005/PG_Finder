@@ -4,12 +4,12 @@ import {
   verifyOtp,
   resetPassword,
 } from "../controller/forget-passwordController.js";
-
+import wrapAsync from "../utils/wrapAsync.js";
 
 const forgetPasswordRouter = express.Router({ mergeParams: true });
 
-forgetPasswordRouter.post("/getOtp", getOtp);
-forgetPasswordRouter.post("/verifyOtp", verifyOtp);
-forgetPasswordRouter.post("/reset-password", resetPassword);
+forgetPasswordRouter.post("/getOtp", wrapAsync(getOtp));
+forgetPasswordRouter.post("/verifyOtp", wrapAsync(verifyOtp));
+forgetPasswordRouter.post("/reset-password", wrapAsync(resetPassword));
 
 export default forgetPasswordRouter;

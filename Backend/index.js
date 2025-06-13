@@ -47,11 +47,11 @@ async function main() {
 }
 
 // connect to redis server
-// await redisClient.connect();
-// redisClient.on("error", (error) => {
-//   console.error("Redis Client Error:", error);
-// });
-// console.log("Redis connected successfully!");
+await redisClient.connect();
+redisClient.on("error", (error) => {
+  console.error("Redis Client Error:", error);
+});
+console.log("Redis connected successfully!");
 
 app.listen(port, () => {
   console.log("app is listening on port 3000");

@@ -10,19 +10,19 @@ import {
 } from "../controller/ownerController.js";
 import { verifyToken, verifyRole } from "../auth/index.js";
 
-import { upload } from "../utils/index.js";
+import { upload, wrapAsync } from "../utils/index.js";
 
 const ownerRouter = express.Router({ mergeParams: true });
 
-ownerRouter.post("/login", ownerLogin);
+ownerRouter.post("/login", wrapAsync(ownerLogin));
 
-ownerRouter.post("/signup", ownerSignup);
+ownerRouter.post("/signup", wrapAsync(ownerSignup));
 
 ownerRouter.get(
   "/listing",
   verifyToken,
   verifyRole("owner"),
-  getAllOwnerListings
+  wrapAsync(getAllOwnerListings)
 );
 
 ownerRouter.post(
@@ -30,7 +30,7 @@ ownerRouter.post(
   verifyToken,
   verifyRole("owner"),
   upload.array("files", 10),
-  addNewListing
+  wrapAsync(addNewListing)
 );
 
 ownerRouter.put(
@@ -38,21 +38,21 @@ ownerRouter.put(
   verifyToken,
   verifyRole("owner"),
   upload.array("files", 10),
-  updateListing
+  wrapAsync(updateListing)
 );
 
 ownerRouter.delete(
   "/listing/:listingId",
   verifyToken,
   verifyRole("owner"),
-  deleteListing
+  wrapAsync(deleteListing)
 );
 
 ownerRouter.delete(
   "/:ownerId/deleteAccount",
   verifyToken,
   verifyRole("owner"),
-  ownerDelete
+  wrapAsync(ownerDelete)
 );
 
 export default ownerRouter;
