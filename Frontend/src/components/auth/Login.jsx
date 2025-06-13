@@ -22,11 +22,11 @@ function Login() {
     try {
       let result;
       if (type === "user") {
-        result = await axios.post("http://localhost:3000/user/login", data, {
+        result = await axios.post("/API/user/login", data, {
           withCredentials: true,
         });
       } else {
-        result = await axios.post("http://localhost:3000/owner/login", data, {
+        result = await axios.post("/API/owner/login", data, {
           withCredentials: true,
         });
       }
