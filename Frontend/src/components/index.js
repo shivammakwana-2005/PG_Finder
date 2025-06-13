@@ -8,7 +8,7 @@ import OwnerSignUp from "./auth/OwnerSignUp";
 
 import OwnerDashboard from "./owner/OwnerDashboard";
 import AddListing from "./owner/AddListing"
-import UpdateListing from "./owner/updateListing";
+import UpdateListing from "./owner/UpdateListing";
 import OwnerReview from "./owner/OwnerReview";
 
 import AllListing from "./user/AllListing";
