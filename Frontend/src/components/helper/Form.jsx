@@ -32,7 +32,7 @@ function Form({ formFunc, formUtils, isUpdateForm, listingId, methods }) {
     async function getData() {
       try {
         const result = await axios.get(
-          `http://localhost:3000/listing/${listingId}`,
+          `/API/listing/${listingId}`,
           {
             withCredentials: true,
           }

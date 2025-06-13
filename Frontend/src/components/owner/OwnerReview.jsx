@@ -7,7 +7,7 @@ function OwnerReview({ listingId }) {
 
   async function getData() {
     const result = await axios.get(
-      `http://localhost:3000/listing/${listingId}/review/${ratingOption}`,
+      `/API/listing/${listingId}/review/${ratingOption}`,
       {
         withCredentials: true,
       }
@@ -22,7 +22,7 @@ function OwnerReview({ listingId }) {
 
   async function deleteReview(reviewId) {
     const result = await axios.delete(
-      `http://localhost:3000/listing/${listingId}/review/${reviewId}`,
+      `/API/listing/${listingId}/review/${reviewId}`,
       {
         withCredentials: true,
       }

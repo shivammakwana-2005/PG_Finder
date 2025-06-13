@@ -50,7 +50,7 @@ function UpdateListing() {
 
     try {
       const result = await axios.put(
-        `http://localhost:3000/owner/listing/${listingId}`,
+        `/API/owner/listing/${listingId}`,
         formData,
         {
           withCredentials: true,

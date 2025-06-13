@@ -20,7 +20,7 @@ function Review({ listingId,setFetchReview }) {
     data.rating = parseInt(data.rating);
     try {
       const result = await axios.post(
-        `http://localhost:3000/listing/${listingId}/review/addReview`,
+        `/API/listing/${listingId}/review/addReview`,
         data,
         {
           withCredentials: true,

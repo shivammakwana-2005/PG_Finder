@@ -17,7 +17,7 @@ function UserSignUp() {
   async function signUp(data) {
     try {
       const result = await axios.post(
-        "http://localhost:3000/user/signup",
+        "/API/user/signup",
         data,
         {
           withCredentials: true,

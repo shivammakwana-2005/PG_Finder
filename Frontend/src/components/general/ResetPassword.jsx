@@ -27,7 +27,7 @@ function ResetPassword() {
 
     try {
       const result = await axios.post(
-        "http://localhost:3000/user/forgot-password/reset-password",
+        "/API/user/forgot-password/reset-password",
         data,
         { withCredentials: true }
       );

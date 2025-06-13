@@ -13,7 +13,7 @@ function Header() {
   const userInfo = useSelector((state) => state.auth);
   async function logoutUser() {
     try {
-      const result = await axios.get("http://localhost:3000/logout", {
+      const result = await axios.get("/API/logout", {
         withCredentials: true,
       });
       if (result.status == 200) {
@@ -31,7 +31,7 @@ function Header() {
   async function delActUser() {
     try {
       const result = await axios.delete(
-        `http://localhost:3000/user/${userInfo.id}/deleteAccount`,
+        `/API/user/${userInfo.id}/deleteAccount`,
         {
           withCredentials: true,
         }
@@ -48,7 +48,7 @@ function Header() {
   async function delActOwner() {
     try {
       const result = await axios.delete(
-        `http://localhost:3000/owner/${userInfo.id}/deleteAccount`,
+        `/API/owner/${userInfo.id}/deleteAccount`,
         {
           withCredentials: true,
         }
