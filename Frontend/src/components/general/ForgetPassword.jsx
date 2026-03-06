@@ -55,7 +55,7 @@ function ForgetPassword() {
   const getOtp = async (role, email) => {
     try {
       const result = await axios.post(
-        "/API/user/forgot-password/getOtp",
+        "http://localhost:3000/forgot-password/getOtp",
         { role, email },
         { withCredentials: true }
       );
@@ -71,7 +71,7 @@ function ForgetPassword() {
   const verifyOtp = async (role, email, userOtp) => {
     try {
       const result = await axios.post(
-        "/API/user/forgot-password/verifyOtp",
+        "http://localhost:3000/forgot-password/verifyOtp",
         { role, email, userOtp },
         { withCredentials: true }
       );

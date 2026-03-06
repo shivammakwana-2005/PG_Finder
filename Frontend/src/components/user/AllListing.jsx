@@ -28,14 +28,14 @@ function AllListing() {
         filter.rating
       ) {
         result = await axios.post(
-          "/API/listing/search/filter",
+          "http://localhost:3000/listing/search/filter",
           { query: searchQuery, filter },
           {
             withCredentials: true,
           }
         );
       } else {
-        result = await axios.get("/API/listing", {
+        result = await axios.get("http://localhost:3000/listing", {
           withCredentials: true,
         });
       }

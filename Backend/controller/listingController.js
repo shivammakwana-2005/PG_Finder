@@ -1,7 +1,9 @@
 import { Listing } from "../model/index.js";
 
 const allListing = async (req, res) => {
-  const result = await Listing.find();
+  console.log("hi");
+  const result = await Listing.find({});
+  console.log(result);
   if (!result) {
     res.status(404).json({ message: "No Listing Found!!!" });
     return;

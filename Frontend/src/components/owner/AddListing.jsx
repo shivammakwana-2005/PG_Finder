@@ -45,7 +45,7 @@ function AddListing() {
 
     try {
       const result = await axios.post(
-        "/API/owner/newListing",
+        "http://localhost:3000/owner/newListing",
         formData,
         {
           withCredentials: true,

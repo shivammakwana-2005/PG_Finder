@@ -9,7 +9,7 @@ function OwnerDashboard() {
   useEffect(() => {
     async function getData() {
       try {
-        const result = await axios.get("/API/owner/listing", {
+        const result = await axios.get("http://localhost:3000/owner/listing", {
           withCredentials: true,
         });
         console.log(result);

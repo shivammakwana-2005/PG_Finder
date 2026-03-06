@@ -19,7 +19,7 @@ function Listing() {
     async function getData() {
       try {
         const result = await axios.get(
-          `/API/listing/${listingId}`,
+          `http://localhost:3000/listing/${listingId}`,
           {
             withCredentials: true,
           }
@@ -36,7 +36,7 @@ function Listing() {
   async function deleteListing(listingId) {
     try {
       const result = await axios.delete(
-        `/API/owner/listing/${listingId}`,
+        `http://localhost:3000/owner/listing/${listingId}`,
         {
           withCredentials: true,
         }

@@ -1,0 +1,284 @@
+[
+  {
+    "name": "Green Leaf PG",
+    "address": "Sector 21, Gandhinagar",
+    "minRent": 4000,
+    "maxRent": 9000,
+    "capacity": 30,
+    "rating": 4,
+    "genderType": "male",
+    "pgType": "stay only",
+    "facility": {
+      "facilities": ["WiFi", "Laundry", "CCTV"],
+      "customFacilities": ["RO Water"]
+    },
+    "rentCategories": [
+      { "rent": 4000, "description": "Triple Sharing", "beds": 3 },
+      { "rent": 6000, "description": "Double Sharing", "beds": 2 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg1.jpg",
+        "secure_url": "https://example.com/pg1.jpg",
+        "url": "https://example.com/pg1.jpg",
+        "public_id": "pg1",
+        "bytes": 120000,
+        "format": "jpg",
+        "height": 800,
+        "width": 600
+      }
+    ]
+  },
+  {
+    "name": "Blue Moon Residency",
+    "address": "Navrangpura, Ahmedabad",
+    "minRent": 5000,
+    "maxRent": 10000,
+    "capacity": 40,
+    "rating": 5,
+    "genderType": "female",
+    "pgType": "stay and food both",
+    "facility": {
+      "facilities": ["WiFi", "AC", "Power Backup"],
+      "customFacilities": ["Gym"]
+    },
+    "rentCategories": [
+      { "rent": 7000, "description": "Double Sharing with Food", "beds": 2 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg2.jpg",
+        "secure_url": "https://example.com/pg2.jpg",
+        "url": "https://example.com/pg2.jpg",
+        "public_id": "pg2",
+        "bytes": 150000,
+        "format": "jpg",
+        "height": 900,
+        "width": 700
+      }
+    ]
+  },
+  {
+    "name": "Sunrise PG",
+    "address": "Vastrapur, Ahmedabad",
+    "minRent": 3500,
+    "maxRent": 8000,
+    "capacity": 25,
+    "rating": 4,
+    "genderType": "male",
+    "pgType": "stay only",
+    "facility": {
+      "facilities": ["WiFi", "Parking"],
+      "customFacilities": []
+    },
+    "rentCategories": [
+      { "rent": 3500, "description": "Four Sharing", "beds": 4 },
+      { "rent": 5500, "description": "Double Sharing", "beds": 2 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg3.jpg",
+        "secure_url": "https://example.com/pg3.jpg",
+        "url": "https://example.com/pg3.jpg",
+        "public_id": "pg3",
+        "bytes": 98000,
+        "format": "jpg"
+      }
+    ]
+  },
+  {
+    "name": "Royal Stay PG",
+    "address": "Bopal, Ahmedabad",
+    "minRent": 6000,
+    "maxRent": 12000,
+    "capacity": 50,
+    "rating": 5,
+    "genderType": "female",
+    "pgType": "stay and food both",
+    "facility": {
+      "facilities": ["WiFi", "AC", "CCTV", "Laundry"],
+      "customFacilities": ["Lift"]
+    },
+    "rentCategories": [
+      { "rent": 9000, "description": "Single Room with Food", "beds": 1 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg4.jpg",
+        "secure_url": "https://example.com/pg4.jpg",
+        "url": "https://example.com/pg4.jpg",
+        "public_id": "pg4",
+        "bytes": 180000,
+        "format": "jpg"
+      }
+    ]
+  },
+
+  {
+    "name": "Urban Nest PG",
+    "address": "SG Highway, Ahmedabad",
+    "minRent": 4500,
+    "maxRent": 9500,
+    "capacity": 35,
+    "rating": 4,
+    "genderType": "male",
+    "pgType": "stay only",
+    "facility": {
+      "facilities": ["WiFi", "Power Backup"],
+      "customFacilities": ["Reading Room"]
+    },
+    "rentCategories": [
+      { "rent": 4500, "description": "Triple Sharing", "beds": 3 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg5.jpg",
+        "secure_url": "https://example.com/pg5.jpg",
+        "url": "https://example.com/pg5.jpg",
+        "public_id": "pg5",
+        "bytes": 110000,
+        "format": "jpg"
+      }
+    ]
+  },
+
+  {
+    "name": "Comfort Zone PG",
+    "address": "Maninagar, Ahmedabad",
+    "minRent": 3800,
+    "maxRent": 7800,
+    "capacity": 20,
+    "rating": 3,
+    "genderType": "female",
+    "pgType": "stay only",
+    "facility": {
+      "facilities": ["WiFi"],
+      "customFacilities": []
+    },
+    "rentCategories": [
+      { "rent": 3800, "description": "Four Sharing", "beds": 4 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg6.jpg",
+        "secure_url": "https://example.com/pg6.jpg",
+        "url": "https://example.com/pg6.jpg",
+        "public_id": "pg6",
+        "bytes": 90000,
+        "format": "jpg"
+      }
+    ]
+  },
+
+  {
+    "name": "Elite Living PG",
+    "address": "Satellite, Ahmedabad",
+    "minRent": 7000,
+    "maxRent": 14000,
+    "capacity": 45,
+    "rating": 5,
+    "genderType": "male",
+    "pgType": "stay and food both",
+    "facility": {
+      "facilities": ["WiFi", "AC", "CCTV", "Parking"],
+      "customFacilities": ["Gym", "Lift"]
+    },
+    "rentCategories": [
+      { "rent": 12000, "description": "Single Premium Room", "beds": 1 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg7.jpg",
+        "secure_url": "https://example.com/pg7.jpg",
+        "url": "https://example.com/pg7.jpg",
+        "public_id": "pg7",
+        "bytes": 210000,
+        "format": "jpg"
+      }
+    ]
+  },
+
+  {
+    "name": "Student Hub PG",
+    "address": "Motera, Ahmedabad",
+    "minRent": 3200,
+    "maxRent": 6500,
+    "capacity": 60,
+    "rating": 4,
+    "genderType": "male",
+    "pgType": "stay only",
+    "facility": {
+      "facilities": ["WiFi", "Laundry"],
+      "customFacilities": []
+    },
+    "rentCategories": [
+      { "rent": 3200, "description": "Five Sharing", "beds": 5 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg8.jpg",
+        "secure_url": "https://example.com/pg8.jpg",
+        "url": "https://example.com/pg8.jpg",
+        "public_id": "pg8",
+        "bytes": 85000,
+        "format": "jpg"
+      }
+    ]
+  },
+
+  {
+    "name": "Peaceful Stay PG",
+    "address": "Paldi, Ahmedabad",
+    "minRent": 5200,
+    "maxRent": 8800,
+    "capacity": 28,
+    "rating": 4,
+    "genderType": "female",
+    "pgType": "stay and food both",
+    "facility": {
+      "facilities": ["WiFi", "AC"],
+      "customFacilities": ["Yoga Space"]
+    },
+    "rentCategories": [
+      { "rent": 7800, "description": "Double Sharing with Food", "beds": 2 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg9.jpg",
+        "secure_url": "https://example.com/pg9.jpg",
+        "url": "https://example.com/pg9.jpg",
+        "public_id": "pg9",
+        "bytes": 135000,
+        "format": "jpg"
+      }
+    ]
+  },
+
+  {
+    "name": "Metro Living PG",
+    "address": "Naranpura, Ahmedabad",
+    "minRent": 4800,
+    "maxRent": 9200,
+    "capacity": 34,
+    "rating": 4,
+    "genderType": "male",
+    "pgType": "stay only",
+    "facility": {
+      "facilities": ["WiFi", "Parking"],
+      "customFacilities": ["Indoor Games"]
+    },
+    "rentCategories": [
+      { "rent": 4800, "description": "Triple Sharing", "beds": 3 }
+    ],
+    "images": [
+      {
+        "original_filename": "pg10.jpg",
+        "secure_url": "https://example.com/pg10.jpg",
+        "url": "https://example.com/pg10.jpg",
+        "public_id": "pg10",
+        "bytes": 105000,
+        "format": "jpg"
+      }
+    ]
+  }
+]

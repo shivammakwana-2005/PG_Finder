@@ -1,4 +1,4 @@
-import bcrypt, { hash } from "bcrypt";
+import bcrypt from "bcrypt";
 
 async function compareHash(password, hashPassword) {
   return await bcrypt.compare(password, hashPassword);

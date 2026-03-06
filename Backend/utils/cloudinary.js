@@ -5,7 +5,7 @@ import fs from "fs";
 cloudinary.config({
   cloud_name: "dhczmcyts",
   api_key: "397181189625359",
-  api_secret: "GauSp8-8Pn0_tiVKqIBzK2GTPZ4", // Click 'View API Keys' above to copy your API secret
+  api_secret: "GauSp8-8Pn0_tiVKqIBzK2GTPZ4", 
 });
 
 const uploadOnCloudinary = async (filePath) => {

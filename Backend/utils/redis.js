@@ -8,7 +8,7 @@ const redisClient = createClient({
   password: process.env.REDIS_PASS,
   socket: {
     host:process.env.REDIS_HOST_URL,
-    port: 11791,
+    port: 10904,
   },
 });
 

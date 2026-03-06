@@ -8,7 +8,7 @@ import cors from "cors";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 import { redisClient } from "./utils/index.js";
-import {verifyToken} from "./auth/index.js"
+import { verifyToken } from "./auth/index.js";
 
 // importing routers
 import {
@@ -22,7 +22,7 @@ import {
 const app = express();
 const port = 3000;
 const corsOptions = {
-  origin: "https://pgfinder-frontend.onrender.com",
+  origin: "http://localhost:5173",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   credentials: true,
 };

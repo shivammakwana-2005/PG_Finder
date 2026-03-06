@@ -7,11 +7,11 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      "/API": {
-        target: "https://pgfinder-ugm9.onrender.com",
+      "http://localhost:3000": {
+        target: "http://localhost:3000",
         changeOrigin: true,
         secure: false,
-        rewrite: (path) => path.replace(/^\/API/, ""),
+        rewrite: (path) => path.replace(/^\http://localhost:3000/, ""),
       },
     },
   },

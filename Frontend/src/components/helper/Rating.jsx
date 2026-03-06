@@ -6,7 +6,7 @@ function Rating({ listingId,fetchReview }) {
   useEffect(() => {
     async function getData() {
       const result = await axios.get(
-        `/API/listing/${listingId}/review/avgRating`,
+        `http://localhost:3000/listing/${listingId}/review/avgRating`,
         {
           withCredentials: true,
         }
